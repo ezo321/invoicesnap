@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvoiceSnap — Free Contractor & Freelancer PDF Invoice & Estimate Generator</title>
+  <meta name="description" content="Create clean, printable PDF invoices and contractor estimates in 30 seconds with zero signup. Built for freelancers, detailers, roofers, cleaners, and agencies." />
+  <link rel="canonical" href="https://ezo321.github.io/invoicesnap/" />
+  <meta property="og:title" content="InvoiceSnap — Free 30-Second Contractor & Freelancer PDF Invoice Maker" />
+  <meta property="og:description" content="Zero signup required. Build clean PDF estimates & invoices in your browser, or unlock the Pro Contractor Legal Contract & Multi-Profile Pack ($19)." />
+  <meta property="og:image" content="https://ezo321.github.io/assets/cover-saas-kit.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "InvoiceSnap PDF Invoice & Estimate Maker",
+    "url": "https://ezo321.github.io/invoicesnap/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg: #070b14; --panel: #101829; --card: #17223a; --border: #27375c; --text: #f8fafc; --muted: #94a3b8; --emerald: #10b981; --amber: #f59e0b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 22px 18px 60px; line-height: 1.55; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+    .logo { font-size: 21px; font-weight: 900; }
+    .logo span { color: var(--emerald); }
+    .btn { background: var(--emerald); color: #03140c; border: none; padding: 10px 16px; border-radius: 9px; font-weight: 800; font-size: 13.5px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-amber { background: var(--amber); color: #160f02; }
+    .btn-sec { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 22px; }
+    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    input, textarea { width: 100%; background: #080d1a; border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 8px; font-size: 13.5px; margin-bottom: 10px; }
+    .paper { background: #ffffff; color: #0f172a; border-radius: 14px; padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .paper table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+    .paper th { text-align: left; border-bottom: 2px solid #cbd5e1; padding: 8px 6px; color: #475569; font-size: 12px; text-transform: uppercase; }
+    .paper td { border-bottom: 1px solid #e2e8f0; padding: 9px 6px; }
+    .watermark { text-align: center; font-size: 11.5px; color: #94a3b8; margin-top: 22px; padding-top: 12px; border-top: 1px dashed #e2e8f0; }
+    .upsell-banner { margin-top: 24px; background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(56,189,248,0.12)); border: 1px solid var(--emerald); border-radius: 16px; padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .layout { display: block; }
+      .paper { box-shadow: none; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar no-print">
+      <div class="logo">🧾 Invoice<span>Snap</span> <span style="font-size:12px;color:var(--muted);font-weight:500;">Free PDF Estimate & Invoice Studio</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-sec" onclick="unlockProPrompt()">🔑 Enter Pro Key</button>
+        <button class="btn btn-amber" onclick="buyProPack()">⚡ Remove Branding + 5 Contractor Contracts ($19)</button>
+        <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="panel no-print">
+        <h2 style="font-size:18px;margin-bottom:12px;">1. Edit Invoice / Estimate Details</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><label>Document Type</label><input id="docType" value="ESTIMATE / INVOICE" oninput="sync()" /></div>
+          <div><label>Invoice #</label><input id="invNum" value="INV-2026-104" oninput="sync()" /></div>
+          <div><label>Your Business Name</label><input id="fromBiz" value="Apex Mobile Services LLC" oninput="sync()" /></div>
+          <div><label>Your Phone / Payment Handle</label><input id="fromContact" value="(555) 019-2834 · Venmo/PayPal" oninput="sync()" /></div>
+          <div><label>Bill To (Client Name)</label><input id="toClient" value="Jordan Rivera" oninput="sync()" /></div>
+          <div><label>Client Address / Project</label><input id="toAddr" value="742 Evergreen Way" oninput="sync()" /></div>
+        </div>
+
+        <label style="margin-top:6px;">Line Items (Format: Description | Qty | Unit Price — one per line)</label>
+        <textarea id="itemsInput" rows="5" oninput="sync()">Full Exterior & Interior Showroom Detail | 1 | 199.00
+2-Year Hydrophobic Ceramic Paint Sealant | 1 | 150.00
+Engine Bay Steam Clean | 1 | 45.00</textarea>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><label>Tax Rate (%)</label><input id="taxRate" type="number" step="0.25" value="0" oninput="sync()" /></div>
+          <div><label>Discount ($)</label><input id="discountAmt" type="number" step="1" value="0" oninput="sync()" /></div>
+        </div>
+
+        <label>Payment Terms & Notes</label>
+        <input id="notesInput" value="Thank you for your business! Payment due upon completion via Card, PayPal, Venmo, or Cash." oninput="sync()" />
+      </div>
+
+      <div>
+        <div class="paper" id="invoicePaper">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">
+            <div>
+              <div id="pDocType" style="font-size:12px;font-weight:800;color:#059669;letter-spacing:0.08em;">ESTIMATE / INVOICE</div>
+              <h1 id="pFromBiz" style="font-size:24px;margin:4px 0;">Apex Mobile Services LLC</h1>
+              <div id="pFromContact" style="font-size:13px;color:#475569;"></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:13px;color:#64748b;">Reference</div>
+              <div id="pInvNum" style="font-size:17px;font-weight:800;">INV-2026-104</div>
+              <div id="pDate" style="font-size:12.5px;color:#64748b;margin-top:2px;"></div>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+            <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Prepared For</div>
+            <div id="pToClient" style="font-weight:800;font-size:15px;"></div>
+            <div id="pToAddr" style="font-size:13px;color:#475569;"></div>
+          </div>
+
+          <table>
+            <thead><tr><th>Description</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr></thead>
+            <tbody id="pRows"></tbody>
+          </table>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <div style="width:230px;font-size:13.5px;">
+              <div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Subtotal:</span><strong id="pSub">$0.00</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:4px 0;color:#475569;"><span>Discount:</span><span id="pDisc">-$0.00</span></div>
+              <div style="display:flex;justify-content:space-between;padding:4px 0;color:#475569;"><span>Tax:</span><span id="pTax">$0.00</span></div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #0f172a;font-size:18px;font-weight:900;margin-top:4px;"><span>Total:</span><span id="pTotal" style="color:#059669;">$0.00</span></div>
+            </div>
+          </div>
+
+          <p id="pNotes" style="margin-top:20px;font-size:12.5px;color:#475569;"></p>
+          <div class="watermark" id="pWatermark">Generated free with InvoiceSnap (ezo321.github.io/invoicesnap) — Upgrade to Pro ($19) for white-label PDFs & legal contracts</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="upsell-banner no-print">
+      <div>
+        <strong style="font-size:16px;">🏢 Need Customers Sending YOU Instant Quotes 24/7?</strong>
+        <div style="font-size:13.5px;color:var(--muted);">Get a custom 24-Hour Mobile Instant-Quote Website for your contracting, detailing, roofing, or lawn business ($150 flat — $0/mo hosting).</div>
+      </div>
+      <a href="https://ezo321.github.io/#express-services" target="_blank" class="btn">View Live 24h Website Demos →</a>
+    </div>
+  </div>
+
+  <script src="https://ezo321.github.io/pay.js"></script>
+  <script>
+    document.getElementById("pDate").textContent = new Date().toISOString().slice(0, 10);
+
+    function sync() {
+      document.getElementById("pDocType").textContent = document.getElementById("docType").value;
+      document.getElementById("pInvNum").textContent = document.getElementById("invNum").value;
+      document.getElementById("pFromBiz").textContent = document.getElementById("fromBiz").value;
+      document.getElementById("pFromContact").textContent = document.getElementById("fromContact").value;
+      document.getElementById("pToClient").textContent = document.getElementById("toClient").value;
+      document.getElementById("pToAddr").textContent = document.getElementById("toAddr").value;
+      document.getElementById("pNotes").textContent = document.getElementById("notesInput").value;
+
+      const lines = document.getElementById("itemsInput").value.split("\n").map(l => l.trim()).filter(Boolean);
+      let sub = 0;
+      const rowsHtml = lines.map(line => {
+        const parts = line.split("|").map(x => x.trim());
+        const desc = parts[0] || "Service Item";
+        const qty = parseFloat(parts[1] || "1") || 1;
+        const rate = parseFloat(parts[2] || "0") || 0;
+        const amt = qty * rate;
+        sub += amt;
+        return `<tr><td>${desc}</td><td style="text-align:right;">${qty}</td><td style="text-align:right;">$${rate.toFixed(2)}</td><td style="text-align:right;font-weight:700;">$${amt.toFixed(2)}</td></tr>`;
+      }).join("");
+
+      const disc = parseFloat(document.getElementById("discountAmt").value) || 0;
+      const taxPct = parseFloat(document.getElementById("taxRate").value) || 0;
+      const afterDisc = Math.max(0, sub - disc);
+      const tax = afterDisc * (taxPct / 100);
+      const total = afterDisc + tax;
+
+      document.getElementById("pRows").innerHTML = rowsHtml;
+      document.getElementById("pSub").textContent = `$${sub.toFixed(2)}`;
+      document.getElementById("pDisc").textContent = `-$${disc.toFixed(2)}`;
+      document.getElementById("pTax").textContent = `$${tax.toFixed(2)}`;
+      document.getElementById("pTotal").textContent = `$${total.toFixed(2)}`;
+
+      if (localStorage.getItem("ch_pro_key")) {
+        document.getElementById("pWatermark").style.display = "none";
+      }
+    }
+
+    function unlockProPrompt() {
+      const k = prompt("Enter your Pro License Key (starts with PRO-):");
+      if (k && k.trim().toUpperCase().startsWith("PRO-")) {
+        localStorage.setItem("ch_pro_key", k.trim().toUpperCase());
+        sync();
+        alert("White-Label Pro Mode Activated! Watermark removed.");
+      }
+    }
+
+    function buyProPack() {
+      if (window.openCheckout) {
+        window.openCheckout("cliphook-pro-19", "InvoiceSnap White-Label Pro");
+      } else {
+        window.open("https://ezo321.github.io/", "_blank");
+      }
+    }
+
+    sync();
+  </script>
+</body>
+</html>
